@@ -1,163 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090817">
-  <meta name="description" content="Nagualtech Studio: videojuegos independientes, mundos ilustrados, arte generativo y experimentos interactivos.">
-  <title>NAGUALTECH STUDIO — Mundos por descubrir</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#090817;--panel:#121126;--panel2:#19172f;--ink:#f5f2ff;--muted:#aaa5c5;--cyan:#69f6e3;--pink:#ff83c8;--violet:#a99aff;--line:rgba(201,190,255,.16);--max:1160px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 10%,rgba(104,72,190,.2),transparent 35%),radial-gradient(ellipse at 90% 35%,rgba(0,213,197,.09),transparent 30%),linear-gradient(180deg,#090817,#0d0b1d 55%,#090817)}
-    a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent} .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
-    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:12px;font:700 15px "Space Grotesk",sans-serif;letter-spacing:.12em}
-    .brand-mark{width:36px;height:36px;border:1px solid rgba(105,246,227,.55);border-radius:12px;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 24px rgba(105,246,227,.12);font-size:19px}
-    nav{display:flex;gap:28px;color:var(--muted);font-size:13px}nav a:hover,.text-link:hover{color:var(--cyan)}
-    .nav-cta{border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--ink)}
-    .hero{min-height:620px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:34px;padding:68px 0 76px}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan)}
-    h1,h2,h3,p{margin-top:0}h1{font:700 clamp(46px,6vw,76px)/.99 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:22px 0}
-    h1 span{color:var(--cyan);text-shadow:0 0 35px rgba(105,246,227,.25)}
-    .hero-copy{max-width:510px;color:var(--muted);font-size:17px}
-    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:12px;font-weight:700;font-size:13px;transition:.2s transform,.2s box-shadow}
-    .btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--cyan);color:#071412;box-shadow:0 8px 30px rgba(105,246,227,.18)}.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.025)}
-    .hero-art{position:relative;min-height:430px;display:grid;place-items:center}
-    .art-frame{width:min(100%,520px);aspect-ratio:1.13;position:relative;border:1px solid rgba(169,154,255,.28);border-radius:34px;overflow:hidden;background:linear-gradient(145deg,#211b45,#10182e 55%,#102b35);box-shadow:0 28px 90px rgba(0,0,0,.35),0 0 55px rgba(122,100,255,.12)}
-    .art-frame:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.06) 48%,transparent 70%);z-index:1;pointer-events:none}
-    .art-frame svg{width:100%;height:100%;display:block}
-    .float-note{position:absolute;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(15,13,34,.88);backdrop-filter:blur(12px);font-size:11px;color:var(--muted);box-shadow:0 12px 30px #05040d}
-    .float-note strong{display:block;color:var(--ink);font:600 13px "Space Grotesk",sans-serif}.note-one{top:35px;left:-14px}.note-two{right:-12px;bottom:40px}
-    .section{padding:76px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
-    .kicker{color:var(--pink);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-    h2{font:700 clamp(30px,4vw,44px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:9px 0 0}
-    .section-desc{color:var(--muted);max-width:420px;margin:0;font-size:14px}
-    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .project{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(25,23,47,.95),rgba(15,14,31,.95));transition:.25s transform,.25s border-color}
-    .project:hover{transform:translateY(-6px);border-color:rgba(105,246,227,.48)}
-    .project-art{height:210px;position:relative;overflow:hidden;display:grid;place-items:center}
-    .project-art svg{width:100%;height:100%;display:block;transition:transform .45s}.project:hover .project-art svg{transform:scale(1.045)}
-    .art-bubble{background:linear-gradient(135deg,#30205e,#102c45)}.art-neko{background:linear-gradient(135deg,#421c55,#10223b)}.art-racer{background:linear-gradient(135deg,#153b4a,#252052)}
-    .project-body{padding:20px}.project-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .project h3{font:600 19px "Space Grotesk",sans-serif;margin:0}.status{font-size:10px;color:var(--cyan);border:1px solid rgba(105,246,227,.25);border-radius:999px;padding:4px 8px;white-space:nowrap}
-    .project p{color:var(--muted);font-size:13px;margin:11px 0 16px;min-height:42px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:10px;color:#d1caff;background:rgba(169,154,255,.1);border:1px solid rgba(169,154,255,.16);padding:5px 9px;border-radius:999px}
-    .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.platform{padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025);display:flex;gap:15px;align-items:center}
-    .platform-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 16px "Space Grotesk",sans-serif;background:rgba(105,246,227,.1);color:var(--cyan);border:1px solid rgba(105,246,227,.2)}
-    .platform:nth-child(2) .platform-icon{background:rgba(169,154,255,.12);color:var(--violet);border-color:rgba(169,154,255,.22)}
-    .platform:nth-child(3) .platform-icon{background:rgba(255,131,200,.1);color:var(--pink);border-color:rgba(255,131,200,.2)}
-    .platform strong{display:block;font:600 15px "Space Grotesk",sans-serif}.platform small{color:var(--muted);font-size:11px}
-    .about-panel{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,rgba(105,246,227,.06),rgba(169,154,255,.07))}
-    .about-panel p{color:var(--muted);font-size:14px;margin:0}.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:16px;border-radius:14px;background:rgba(7,6,20,.4);border:1px solid var(--line)}.stat b{display:block;font:600 20px "Space Grotesk",sans-serif;color:var(--cyan)}.stat span{color:var(--muted);font-size:11px}
-    footer{border-top:1px solid var(--line);padding:30px 0 36px;margin-top:45px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:12px}.footer-links{display:flex;gap:17px;flex-wrap:wrap}.footer-links a:hover{color:var(--cyan)}
-    .reveal{animation:rise .7s both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-    @media(max-width:800px){nav{gap:14px}.hero{grid-template-columns:1fr;padding-top:55px;gap:10px}.hero-art{min-height:350px}.art-frame{max-width:490px}.projects{grid-template-columns:1fr 1fr}.platforms{grid-template-columns:1fr}.about-panel{grid-template-columns:1fr}}
-    @media(max-width:560px){.wrap{width:min(100% - 30px,var(--max))}.topbar{height:66px}nav a:not(.nav-cta){display:none}.hero{min-height:auto;padding:54px 0 40px}h1{font-size:49px}.hero-copy{font-size:15px}.hero-art{min-height:300px}.note-one{left:-5px}.note-two{right:-4px}.section{padding:54px 0}.section-head{display:block}.section-desc{margin-top:12px}.projects{grid-template-columns:1fr}.project-art{height:220px}.about-panel{padding:22px}.footer-inner{align-items:flex-start;flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080910">
+<meta name="description" content="NAGUALTECH STUDIO: videojuegos, personajes y universos originales.">
+<title>NAGUALTECH STUDIO — Mundos con identidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080910;--navy:#10172b;--navy2:#17213a;--purple:#8b5cf6;--purple2:#bd9cff;--red:#ff365f;--acid:#c7ff35;--white:#f4f2ed;--muted:#a5a9b8;--line:#30364b;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:"Space Grotesk",sans-serif;line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 76% 15%,#34205a55,transparent 35%),radial-gradient(ellipse at 12% 68%,#1d335344,transparent 35%),linear-gradient(135deg,#080910,#0c1020 58%,#080910)}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 42px));margin:auto}
+.pixel{font-family:"Silkscreen",monospace;letter-spacing:.02em}.top{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em;font-size:14px}.sigil{width:38px;height:38px;display:grid;place-items:center;background:var(--purple);color:#090910;clip-path:polygon(18% 0,82% 0,100% 18%,100% 82%,82% 100%,18% 100%,0 82%,0 18%);font-size:22px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.28em;font-weight:500}
+nav{display:flex;align-items:center;gap:25px;color:#c4c7d1;font-size:12px}nav a:hover{color:var(--acid)}.nav-cta{border:1px solid var(--acid);color:var(--acid);padding:9px 14px}
+.hero{min-height:660px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:25px;padding:60px 0 70px}
+.overline{font:11px "Silkscreen";color:var(--acid);text-transform:uppercase}.overline:before{content:"";display:inline-block;width:24px;height:2px;background:var(--acid);vertical-align:middle;margin-right:10px}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(48px,6.4vw,82px);line-height:.98;letter-spacing:-.075em;margin:22px 0 20px}h1 .accent{color:var(--purple2)}h1 .stroke{color:var(--acid)}
+.lead{max-width:470px;color:#b8bdca;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{padding:13px 18px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:.2s transform,.2s background}.btn:hover{transform:translateY(-3px)}.primary{background:var(--acid);color:#11150a;box-shadow:4px 4px 0 var(--purple)}.secondary{border:1px solid #62677a;color:var(--white)}
+.hero-art{min-height:480px;position:relative;display:grid;place-items:center}.scene{width:100%;max-width:650px;aspect-ratio:1.25;position:relative;border:1px solid #51417b;background:linear-gradient(145deg,#1a1732,#101a30 58%,#101b20);overflow:hidden;box-shadow:12px 12px 0 #302052,0 25px 90px #0009}
+.scene:after{content:"N-01 / CAT SYSTEM";position:absolute;left:18px;top:15px;color:#c7ff35;font:9px "Silkscreen";letter-spacing:.08em}
+.scene svg{width:100%;height:100%;display:block}.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#ffffff08 6px 7px);mix-blend-mode:screen}
+.float{position:absolute;background:#0b0d17;border:1px solid #4b426b;padding:10px 13px;font-size:10px;color:#adb1c1;box-shadow:5px 5px 0 #211a38}.float b{display:block;color:var(--acid);font:10px "Silkscreen";margin-bottom:3px}.float.a{left:-12px;top:48px}.float.b{right:-10px;bottom:32px}
+.section{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:27px}.tag{color:var(--acid);font:10px "Silkscreen";text-transform:uppercase}h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.05;margin:10px 0 0}.desc{color:var(--muted);font-size:13px;max-width:390px;margin:0}
+.levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}.level{border:1px solid var(--line);background:linear-gradient(145deg,#141a2c,#0d101b);min-height:220px;padding:20px;position:relative;overflow:hidden}.level:after{content:attr(data-no);position:absolute;right:9px;bottom:-32px;font:74px "Silkscreen";color:#ffffff0a}.level .num{font:10px "Silkscreen";color:var(--acid)}.level h3{font-size:22px;margin:28px 0 6px}.level p{font-size:12px;color:var(--muted);max-width:260px;margin:0}.level.cat{border-color:#754f9f;background:linear-gradient(145deg,#271a3c,#111626)}.level.cat .num{color:var(--purple2)}.level.chase{border-color:#733043;background:linear-gradient(145deg,#291522,#111626)}.level.chase .num{color:var(--red)}
+.cast{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.person{border:1px solid var(--line);background:#111522;padding:17px 14px;min-height:138px;position:relative}.person:before{content:"";display:block;width:25px;height:3px;background:var(--purple);margin-bottom:17px}.person:nth-child(2):before{background:var(--acid)}.person:nth-child(3):before{background:var(--red)}.person:nth-child(4):before{background:var(--purple2)}.person:nth-child(5):before{background:#5d9dff}.person strong{display:block;font-size:16px}.person small{color:var(--muted);font-size:11px}
+.chase-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;border:1px solid #663448;background:linear-gradient(120deg,#201323,#10192a);padding:28px}.chase-art{min-height:220px;display:grid;place-items:center;background:radial-gradient(ellipse,#42213b,#111827 70%);overflow:hidden}.chase-art svg{width:100%;max-height:240px}.chase-panel p{color:#b7b9c7;font-size:13px;margin:12px 0 0}.chase-panel h3{font-size:27px;line-height:1.05;margin:10px 0}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tool{border:1px solid var(--line);padding:17px;display:flex;gap:13px;align-items:center;background:#101522}.tool-mark{width:40px;height:40px;display:grid;place-items:center;background:#242044;color:var(--purple2);font:700 17px "Silkscreen"}.tool:nth-child(2) .tool-mark{background:#27331a;color:var(--acid)}.tool:nth-child(3) .tool-mark{background:#3a1c2a;color:#ff8298}.tool strong{display:block}.tool small{color:var(--muted);font-size:10px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:30px;border:1px solid var(--line);background:linear-gradient(120deg,#17142a,#101927)}.about p{color:var(--muted);font-size:13px;margin:14px 0 0}.principles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.principle{padding:13px;border:1px solid #35364b;background:#0d111c}.principle b{display:block;color:var(--acid);font:10px "Silkscreen"}.principle span{color:var(--muted);font-size:11px}
+footer{border-top:1px solid var(--line);padding:28px 0 35px;margin-top:40px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:11px}.links{display:flex;gap:15px;flex-wrap:wrap}.links a:hover{color:var(--acid)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:400px}.cast{grid-template-columns:repeat(3,1fr)}.chase-panel{grid-template-columns:1fr}.chase-art{order:2}}
+@media(max-width:580px){.wrap{width:calc(100% - 30px)}.top{height:68px}nav{gap:12px}nav a:not(.nav-cta){display:none}.hero{padding:45px 0 40px;min-height:auto}h1{font-size:53px}.lead{font-size:15px}.hero-art{min-height:300px}.float.a{left:-4px;top:20px}.float.b{right:-4px;bottom:12px}.section{padding:55px 0}.section-head{display:block}.desc{margin-top:12px}.levels{grid-template-columns:1fr}.level{min-height:175px}.level h3{margin-top:18px}.cast{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr}.about{grid-template-columns:1fr;padding:20px}.foot{align-items:flex-start;flex-direction:column}.scene{box-shadow:6px 6px 0 #302052}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="wrap topbar">
-    <a class="brand" href="#" aria-label="Nagualtech Studio, inicio"><span class="brand-mark">✳</span><span>NAGUALTECH <span style="color:var(--muted);font-weight:400">STUDIO</span></span></a>
-    <nav aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#universo">El estudio</a><a class="nav-cta" href="#contacto">Conectar ↗</a></nav>
-  </header>
+<header class="wrap top">
+<a class="brand" href="#" aria-label="NAGUALTECH STUDIO inicio"><span class="sigil">N</span><span>NAGUALTECH<small>STUDIO / WORLDS IN PROGRESS</small></span></a>
+<nav aria-label="Navegación"><a href="#juego">El juego</a><a href="#personajes">Personajes</a><a href="#estudio">El estudio</a><a class="nav-cta" href="#contacto">Contacto ↗</a></nav>
+</header>
+<main>
+<section class="wrap hero">
+<div><span class="overline">Universos originales · juegos independientes</span>
+<h1>No hacemos<br>mundos <span class="accent">iguales.</span><br><span class="stroke">Los inventamos.</span></h1>
+<p class="lead">NAGUALTECH STUDIO es un laboratorio creativo de videojuegos, personajes y mundos propios. Pixel art, ciencia ficción y experimentación visual con una identidad que no se confunde.</p>
+<div class="actions"><a class="btn primary" href="#juego">ENTRAR AL UNIVERSO <span>↗</span></a><a class="btn secondary" href="#personajes">Conocer personajes</a></div></div>
+<div class="hero-art">
+<div class="float a"><b>UNIT N-01</b>CIBERNEKO CAT / ONLINE</div>
+<div class="scene" role="img" aria-label="Escena pixel art original de Ciberneko Cat en un laboratorio oscuro"><svg viewBox="0 0 650 520" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<defs><linearGradient id="room" x2="0" y2="1"><stop stop-color="#242044"/><stop offset="1" stop-color="#101827"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="650" height="520" fill="url(#room)"/><path d="M0 90H650M0 150H650M0 420H650" stroke="#55417d" stroke-width="2" opacity=".55"/><path d="M55 0V420M595 0V420" stroke="#302e58" stroke-width="7"/><path d="M0 420L650 420 650 520H0Z" fill="#0a101a"/><path d="M0 470H650M80 420V520M570 420V520" stroke="#38435a" stroke-width="3"/>
+<rect x="48" y="188" width="104" height="136" fill="#131a2d" stroke="#8b5cf6" stroke-width="4"/><rect x="62" y="203" width="76" height="7" fill="#c7ff35"/><rect x="62" y="225" width="47" height="5" fill="#8b5cf6"/><rect x="62" y="242" width="64" height="5" fill="#ff365f"/><rect x="62" y="259" width="54" height="5" fill="#8b5cf6"/>
+<rect x="490" y="150" width="105" height="160" fill="#12192a" stroke="#344c67" stroke-width="4"/><rect x="506" y="169" width="72" height="42" fill="#172b36" stroke="#c7ff35" stroke-width="3"/><path d="M518 191h48" stroke="#c7ff35" stroke-width="4"/><path d="M506 230h72M506 248h54M506 266h65" stroke="#8b5cf6" stroke-width="4"/>
+<path d="M0 380H650" stroke="#c7ff35" stroke-width="3" opacity=".65"/><path d="M175 420V340H205V310H235V280H415V310H445V340H475V420" fill="#171a2e" stroke="#5e4b87" stroke-width="4"/>
+<!-- Ciberneko pixel-art silhouette -->
+<ellipse cx="332" cy="419" rx="132" ry="16" fill="#8b5cf6" opacity=".25" filter="url(#soft)"/>
+<path d="M220 347L196 326 180 295 183 262 198 232 220 218 239 230 252 259 271 273 298 262 319 242 340 242 362 261 383 270 408 262 427 242 448 244 464 269 460 300 442 325 424 343 412 373 398 399 373 410 346 408 330 392 308 400 283 409 254 404 233 389Z" fill="#231a36" stroke="#8b5cf6" stroke-width="5"/>
+<path d="M211 245L207 175 260 211 286 251Z" fill="#302044" stroke="#8b5cf6" stroke-width="5"/><path d="M355 244L390 181 413 257 389 275Z" fill="#302044" stroke="#8b5cf6" stroke-width="5"/><path d="M219 209L215 188 250 214 263 240Z" fill="#ff365f"/><path d="M370 241L390 198 400 245Z" fill="#ff365f"/>
+<path d="M198 293Q160 278 153 315Q147 354 180 371Q202 382 218 358" fill="none" stroke="#39234f" stroke-width="22" stroke-linecap="square"/><path d="M198 293Q160 278 153 315Q147 354 180 371" fill="none" stroke="#8b5cf6" stroke-width="5"/>
+<path d="M245 366L230 407 242 420 270 420 281 399M350 376L350 409 365 420 392 418 402 393" fill="#211a31" stroke="#8b5cf6" stroke-width="5"/><path d="M233 420h45M359 420h44" stroke="#0a0c15" stroke-width="10"/>
+<path d="M270 281L295 270 325 271 348 284 360 309 347 338 320 352 286 347 263 326Z" fill="#171629" stroke="#59417a" stroke-width="4"/>
+<rect x="276" y="292" width="25" height="13" fill="#5db9ff"/><rect x="325" y="292" width="25" height="13" fill="#ff365f"/><rect x="281" y="295" width="14" height="7" fill="#c7ff35"/><rect x="330" y="295" width="14" height="7" fill="#ff9aa9"/>
+<rect x="301" y="328" width="32" height="13" fill="#162e3b" stroke="#c7ff35" stroke-width="3"/><rect x="310" y="332" width="14" height="4" fill="#c7ff35"/>
+<path d="M256 353L270 365 260 381 243 371M369 350L385 360 375 379 359 369" fill="#362046" stroke="#8b5cf6" stroke-width="4"/>
+<g fill="#c7ff35"><rect x="110" y="110" width="8" height="8"/><rect x="532" y="95" width="8" height="8"/><rect x="460" y="355" width="6" height="6"/></g><g fill="#ff365f"><rect x="165" y="140" width="7" height="7"/><rect x="470" y="120" width="7" height="7"/></g>
+<text x="325" y="490" text-anchor="middle" fill="#c7ff35" font-family="monospace" font-size="12" letter-spacing="4">CIBERNEKO / CAT UNIT</text>
+</svg><div class="scan"></div></div>
+<div class="float b"><b>PIXEL ART / 2D</b>Una criatura. Un universo.</div>
+</div>
+</section>
 
-  <main>
-    <section class="wrap hero">
-      <div class="reveal">
-        <span class="eyebrow">Estudio independiente · México</span>
-        <h1>Ideas que<br>se vuelven <span>mundos.</span></h1>
-        <p class="hero-copy">Videojuegos, historias visuales y experimentos digitales. En NAGUALTECH exploramos mundos nuevos mezclando creatividad, código y tecnología.</p>
-        <div class="actions"><a class="btn btn-primary" href="#proyectos">Explorar proyectos <span>↗</span></a><a class="btn btn-ghost" href="#universo">Conocer el estudio</a></div>
-      </div>
-      <div class="hero-art reveal" aria-label="Ilustración original de un portal fantástico y futurista">
-        <div class="float-note note-one"><strong>CREATIVIDAD + CÓDIGO</strong>Ideas en construcción</div>
-        <div class="art-frame">
-          <svg viewBox="0 0 600 530" role="img" aria-label="Portal luminoso entre montañas fantásticas">
-            <defs>
-              <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#282052"/><stop offset="1" stop-color="#101b36"/></linearGradient>
-              <linearGradient id="portal" x2="1" y2="1"><stop stop-color="#ff83c8"/><stop offset=".5" stop-color="#a99aff"/><stop offset="1" stop-color="#69f6e3"/></linearGradient>
-              <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#27375c"/><stop offset="1" stop-color="#101526"/></linearGradient>
-              <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <rect width="600" height="530" fill="url(#sky)"/>
-            <circle cx="450" cy="105" r="48" fill="#ffb9df" opacity=".8"/><circle cx="450" cy="105" r="70" fill="#ff83c8" opacity=".12"/>
-            <g fill="#fff" opacity=".8"><circle cx="90" cy="80" r="2"/><circle cx="160" cy="130" r="2"/><circle cx="300" cy="62" r="2"/><circle cx="540" cy="200" r="2"/><circle cx="355" cy="165" r="1.5"/><circle cx="70" cy="240" r="1.5"/></g>
-            <path d="M0 350L95 210l74 92 83-135 100 160 74-100 174 150v153H0Z" fill="#24264c"/>
-            <path d="M0 390l125-110 92 95 107-150 115 151 75-76 86 82v148H0Z" fill="#182846"/>
-            <path d="M0 420q130-80 260-5t340-5v120H0Z" fill="url(#ground)"/>
-            <ellipse cx="310" cy="365" rx="128" ry="150" fill="#69f6e3" opacity=".12" filter="url(#glow)"/>
-            <path d="M220 390V245a90 90 0 0 1 180 0v145" fill="none" stroke="url(#portal)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
-            <path d="M240 390V248a70 70 0 0 1 140 0v142" fill="#10162d" stroke="#d8c9ff" stroke-opacity=".55" stroke-width="2"/>
-            <path d="M260 390V250a50 50 0 0 1 100 0v140" fill="#69f6e3" opacity=".13"/>
-            <path d="M0 455q120-48 230-10t210 0 160-8v93H0Z" fill="#0c1426"/>
-            <g fill="#69f6e3"><path d="M85 400l-18 46h36z"/><path d="M510 392l-20 52h40z"/></g>
-            <g fill="#ff83c8" opacity=".8"><circle cx="150" cy="370" r="4"/><circle cx="455" cy="420" r="4"/><circle cx="420" cy="300" r="3"/></g>
-            <path d="M290 430q20-18 40 0" fill="none" stroke="#69f6e3" stroke-width="2" opacity=".7"/>
-          </svg>
-        </div>
-        <div class="float-note note-two"><strong>UN UNIVERSO EN EXPANSIÓN</strong>Juegos · Arte · Experiencias</div>
-      </div>
-    </section>
+<section class="wrap section" id="juego">
+<div class="section-head"><div><span class="tag">PROYECTO EN CONSTRUCCIÓN</span><h2>Una historia. Distintas formas de jugar.</h2></div><p class="desc">Mika y Ciberneko recorren el mismo universo, pero cada protagonista abre caminos distintos.</p></div>
+<div class="levels">
+<article class="level" data-no="01"><span class="num">FASE 01 / MIKA</span><h3>Explorar y descubrir</h3><p>Primer tramo protagonizado por Mika. El mundo empieza a revelar sus secretos.</p></article>
+<article class="level" data-no="02"><span class="num">FASE 02 / MIKA</span><h3>Más profundo</h3><p>Un segundo nivel para seguir la ruta de Mika y ampliar la aventura.</p></article>
+<article class="level cat" data-no="03"><span class="num">FASE 03 / CIBERNEKO</span><h3>Agilidad felina</h3><p>Ciberneko se balancea en tubos, escala más rápido y atraviesa rutas verticales.</p></article>
+</div>
+</section>
 
-    <section class="wrap section" id="proyectos">
-      <div class="section-head"><div><span class="kicker">Selección del estudio</span><h2>Proyectos que toman forma.</h2></div><p class="section-desc">Un vistazo a los mundos, historias y prototipos que estamos creando.</p></div>
-      <div class="projects">
-        <article class="project">
-          <div class="project-art art-bubble">
-            <svg viewBox="0 0 400 230" role="img" aria-label="Ilustración arcade de Bubble Foundry"><defs><radialGradient id="bub"><stop stop-color="#9fffee"/><stop offset="1" stop-color="#24b9b5"/></radialGradient></defs><circle cx="200" cy="110" r="83" fill="#69f6e3" opacity=".12"/><circle cx="200" cy="100" r="57" fill="none" stroke="#69f6e3" stroke-width="2" opacity=".6"/><circle cx="200" cy="100" r="38" fill="url(#bub)"/><circle cx="187" cy="85" r="10" fill="#fff" opacity=".7"/><g fill="#ff83c8"><circle cx="92" cy="72" r="13"/><circle cx="305" cy="65" r="9"/><circle cx="285" cy="157" r="15"/></g><g fill="#a99aff"><circle cx="115" cy="155" r="8"/><circle cx="260" cy="42" r="6"/><circle cx="330" cy="130" r="5"/></g><path d="M160 180l40-28 40 28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-          </div>
-          <div class="project-body"><div class="project-top"><h3>Bubble Foundry</h3><span class="status">EN DESARROLLO</span></div><p>Arcade shooter procedural: acción, burbujas y experimentación visual.</p><div class="chips"><span class="chip">Godot 4.5</span><span class="chip">Arcade</span><span class="chip">IA creativa</span></div></div>
-        </article>
-        <article class="project">
-          <div class="project-art art-neko">
-            <svg viewBox="0 0 400 230" role="img" aria-label="Ilustración cyberpunk de Ciberneko"><circle cx="300" cy="50" r="68" fill="#ff83c8" opacity=".13"/><path d="M0 180l80-95 45 65 70-100 80 110 60-65 65 85v50H0Z" fill="#211d48"/><path d="M130 185l12-85 40 25 40-25 15 85Z" fill="#16162f" stroke="#ff83c8" stroke-width="3"/><path d="M142 102l-10-45 47 28M222 85l43-28-10 45" fill="#30245a" stroke="#ff83c8" stroke-width="4"/><path d="M158 135h20m25 0h20" stroke="#69f6e3" stroke-width="7" stroke-linecap="round"/><path d="M185 155q12 10 24 0" fill="none" stroke="#ff83c8" stroke-width="3"/><path d="M0 205h400" stroke="#69f6e3" stroke-opacity=".4" stroke-width="2"/></svg>
-          </div>
-          <div class="project-body"><div class="project-top"><h3>Ciberneko</h3><span class="status">WEBTOON</span></div><p>Historia visual de estética cyberpunk que sigue creciendo capítulo a capítulo.</p><div class="chips"><span class="chip">Webtoon Canvas</span><span class="chip">Cómic digital</span></div></div>
-        </article>
-        <article class="project">
-          <div class="project-art art-racer">
-            <svg viewBox="0 0 400 230" role="img" aria-label="Ilustración futurista de Neon Racer"><path d="M0 170L150 95h100l150 75v60H0Z" fill="#17172f"/><path d="M200 90l-120 140M200 90l120 140" stroke="#69f6e3" stroke-width="3" opacity=".6"/><path d="M185 230l15-130 15 130" fill="none" stroke="#ff83c8" stroke-width="4"/><path d="M105 155l40-28h110l40 28-20 35H125Z" fill="#25245a" stroke="#a99aff" stroke-width="3"/><path d="M160 150h80l18 18H142Z" fill="#69f6e3" opacity=".8"/><circle cx="145" cy="190" r="13" fill="#080817" stroke="#ff83c8" stroke-width="4"/><circle cx="255" cy="190" r="13" fill="#080817" stroke="#ff83c8" stroke-width="4"/><path d="M30 40h70M300 55h65M45 75h35" stroke="#69f6e3" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>
-          </div>
-          <div class="project-body"><div class="project-top"><h3>Neon Racer</h3><span class="status">PROTOTIPO</span></div><p>Una demo de velocidad futurista que explora experiencias interactivas en web.</p><div class="chips"><span class="chip">WebGL</span><span class="chip">Experimento</span></div></div>
-        </article>
-      </div>
-    </section>
+<section class="wrap section">
+<div class="chase-panel"><div><span class="tag">SECUENCIA ESPECIAL / ESCAPE</span><h3>ALERTA. DRONES EN PERSECUCIÓN.</h3><p>La cámara avanza y Ciberneko debe reaccionar: esquivar drones, saltar obstáculos y encontrar el momento justo para escapar. Una secuencia de velocidad que rompe el ritmo de exploración.</p></div>
+<div class="chase-art" role="img" aria-label="Ilustración pixel art de Ciberneko escapando de drones"><svg viewBox="0 0 500 250" shape-rendering="crispEdges"><path d="M0 200H500" stroke="#c7ff35" stroke-width="3"/><path d="M0 210L500 210 500 250H0Z" fill="#0b111d"/><path d="M20 170L100 120 180 170M310 170L390 110 480 170" fill="none" stroke="#3d3b61" stroke-width="7"/><g transform="translate(75 78)"><path d="M0 25L10 5 30 0 50 10 60 28 48 48 15 48Z" fill="#302044" stroke="#ff365f" stroke-width="4"/><rect x="12" y="19" width="12" height="7" fill="#c7ff35"/><rect x="36" y="19" width="12" height="7" fill="#ff365f"/><path d="M-10 15L0 20M60 20L72 14" stroke="#ff365f" stroke-width="5"/><path d="M20 50L10 65M45 50L55 65" stroke="#8b5cf6" stroke-width="4"/></g><g transform="translate(355 42) scale(.8)"><path d="M0 25L10 5 30 0 50 10 60 28 48 48 15 48Z" fill="#302044" stroke="#ff365f" stroke-width="4"/><rect x="12" y="19" width="12" height="7" fill="#c7ff35"/><rect x="36" y="19" width="12" height="7" fill="#ff365f"/><path d="M-10 15L0 20M60 20L72 14" stroke="#ff365f" stroke-width="5"/></g><g transform="translate(215 118)"><path d="M10 38L0 10 25 0 52 9 72 28 64 60 38 72 12 60Z" fill="#231a36" stroke="#8b5cf6" stroke-width="4"/><path d="M10 20L4 -10 27 7M52 9L72 -12 70 28" fill="#302044" stroke="#8b5cf6" stroke-width="4"/><rect x="20" y="25" width="13" height="8" fill="#5db9ff"/><rect x="44" y="25" width="13" height="8" fill="#ff365f"/><path d="M15 65L10 86M55 65L62 85" stroke="#8b5cf6" stroke-width="8"/></g><path d="M130 110H190M120 125H170M305 135H340" stroke="#c7ff35" stroke-width="3" stroke-dasharray="9 8"/></svg></div></div>
+</section>
 
-    <section class="wrap section" id="universo">
-      <div class="section-head"><div><span class="kicker">Herramientas del taller</span><h2>Hecho con curiosidad.</h2></div><p class="section-desc">Tecnologías que forman parte del camino creativo de NAGUALTECH.</p></div>
-      <div class="platforms">
-        <div class="platform"><span class="platform-icon">U</span><div><strong>Unity</strong><small>Perfil de desarrollador</small></div></div>
-        <div class="platform"><span class="platform-icon">G</span><div><strong>Godot</strong><small>Desarrollo de videojuegos</small></div></div>
-        <div class="platform"><span class="platform-icon">R</span><div><strong>Roblox</strong><small>Explorando la plataforma</small></div></div>
-      </div>
-    </section>
+<section class="wrap section" id="personajes">
+<div class="section-head"><div><span class="tag">ELENCO / UNIVERSO</span><h2>Quienes habitan este mundo.</h2></div><p class="desc">Un reparto que crece con la historia. Cada personaje tendrá su propia voz, diseño y lugar en el universo.</p></div>
+<div class="cast">
+<div class="person"><strong>Mika</strong><small>Protagonista</small></div>
+<div class="person"><strong>Ciberneko Cat</strong><small>Protagonista · unidad felina</small></div>
+<div class="person"><strong>Yuri</strong><small>Astronauta</small></div>
+<div class="person"><strong>Dr. Reyes</strong><small>Personaje del universo</small></div>
+<div class="person"><strong>Reven</strong><small>Personaje del universo</small></div>
+</div>
+</section>
 
-    <section class="wrap section">
-      <div class="about-panel">
-        <div><span class="kicker">Detrás de los mundos</span><h2>Un estudio pequeño.<br>Ideas sin límites.</h2><p style="margin-top:16px">NAGUALTECH STUDIO es un espacio independiente para experimentar con videojuegos, narrativas visuales, arte generativo e inteligencia artificial. Cada proyecto es una oportunidad para aprender, construir y compartir algo distinto.</p></div>
-        <div class="about-stats"><div class="stat"><b>GAMES</b><span>Videojuegos independientes</span></div><div class="stat"><b>ART</b><span>Universos e ilustración</span></div><div class="stat"><b>CODE</b><span>Prototipos interactivos</span></div><div class="stat"><b>AI LAB</b><span>Experimentación local</span></div></div>
-      </div>
-    </section>
-  </main>
+<section class="wrap section" id="estudio">
+<div class="section-head"><div><span class="tag">EL TALLER</span><h2>Una firma visual propia.</h2></div><p class="desc">No todos los proyectos tienen que verse iguales. Cada universo merece su lenguaje artístico.</p></div>
+<div class="about"><div><span class="tag">NAGUALTECH STUDIO</span><h2>Hecho desde la curiosidad.<br>Diseñado con intención.</h2><p>El estudio explora videojuegos, personajes, pixel art, ilustración y experiencias interactivas. La identidad no viene de copiar una tendencia: nace de los mundos y personajes que construimos.</p></div><div class="principles"><div class="principle"><b>PIXEL ART</b><span>Personajes y mundos jugables</span></div><div class="principle"><b>ANIME ART</b><span>Otros universos e historias</span></div><div class="principle"><b>3D WORLDS</b><span>Cuando la experiencia lo pida</span></div><div class="principle"><b>OWN STYLE</b><span>Arte con sello del estudio</span></div></div></div>
+</section>
 
-  <footer id="contacto">
-    <div class="wrap footer-inner">
-      <div><strong style="font-family:'Space Grotesk';color:var(--ink)">NAGUALTECH STUDIO</strong><br>© 2026 · Hecho con imaginación y código.</div>
-      <div class="footer-links">
-        <a href="https://nagualtechgames.itch.io" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
-        <a href="https://www.webtoons.com/p/community/en/u/nagualciber" target="_blank" rel="noopener noreferrer">Webtoon ↗</a>
-        <a href="https://youtube.com/@Nagualtech" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-        <a href="https://huggingface.co/ferplex" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
-        <a href="https://ollama.com/lsanti64/naultia" target="_blank" rel="noopener noreferrer">Ollama ↗</a>
-        <a href="mailto:ferplex12@proton.me">Contacto ↗</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+<section class="wrap section">
+<div class="section-head"><div><span class="tag">HERRAMIENTAS</span><h2>El taller digital.</h2></div><p class="desc">Plataformas y motores con los que el estudio está explorando y aprendiendo.</p></div>
+<div class="tools"><div class="tool"><span class="tool-mark">U</span><div><strong>Unity</strong><small>Perfil de desarrollador</small></div></div><div class="tool"><span class="tool-mark">G</span><div><strong>Godot</strong><small>Desarrollo de videojuegos</small></div></div><div class="tool"><span class="tool-mark">R</span><div><strong>Roblox</strong><small>En exploración</small></div></div></div>
+</section>
+</main>
+<footer id="contacto"><div class="wrap foot"><div><strong>NAGUALTECH STUDIO</strong><br>© 2026 · Mundos originales en construcción.</div><div class="links"><a href="https://nagualtechgames.itch.io" target="_blank" rel="noopener noreferrer">itch.io ↗</a><a href="https://www.webtoons.com/p/community/en/u/nagualciber" target="_blank" rel="noopener noreferrer">Webtoon ↗</a><a href="https://youtube.com/@Nagualtech" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://huggingface.co/ferplex" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a><a href="mailto:ferplex12@proton.me">Contacto ↗</a></div></div></footer>
+</body></html>
