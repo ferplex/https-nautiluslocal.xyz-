@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAGUALTECH · Studio Showcase</title>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap');
+
+h1, h2, .btn-primary {
+    animation: pulse-glow 2s infinite alternate;
+}
+@keyframes pulse-glow {
+    from { box-shadow: 0 0 5px #00ffd5; }
+    to { box-shadow: 0 0 20px #00ffd5, 0 0 10px #ff2ec8; }
+}
+body, p, .card-body { font-family: 'Rajdhani', sans-serif; font-weight: 500; }
+        :root { --accent: #00ffd5; --bg: #0b0716; --card-bg: #140a2a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: #fff; font-family: 'Segoe UI', system-ui, sans-serif; overflow-x: hidden; }
+        
+        /* HERO SECTION CINEMATIC */
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background: url('/static/assets/bg-hero.jpg') center/cover no-repeat; filter: brightness(0.4); z-index: 0; }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; padding: 2rem; }
+        h1 { font-size: 4rem; letter-spacing: -2px; margin-bottom: 1rem; text-transform: uppercase; }
+        p.subtitle { font-size: 1.2rem; color: #b9a7e0; margin-bottom: 2rem; }
+        .btn-primary { display: inline-block; padding: 1rem 2.5rem; background: var(--accent); color: #000; text-decoration: none; font-weight: bold; border-radius: 4px; transition: transform 0.2s; }
+        .btn-primary:hover { transform: scale(1.05); }
+
+        /* PROJECTS GRID ESTILO CONSOLA */
+        .projects { padding: 4rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .section-title { font-size: 2rem; margin-bottom: 2rem; border-left: 4px solid var(--accent); padding-left: 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--card-bg); border-radius: 8px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; border: 1px solid transparent; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0,255,213,0.15); border-color: var(--accent); }
+        .card-img { width: 100%; height: 200px; object-fit: cover; background: #1a103c; }
+        .card-body { padding: 1.5rem; }
+        .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .tag { display: inline-block; padding: 0.2rem 0.6rem; background: rgba(0,255,213,0.1); color: var(--accent); font-size: 0.75rem; border-radius: 20px; margin-top: 0.5rem; }
+
+        /* Agrega esto al final de tu bloque <style> */
+     .scanlines {
+         position: fixed;
+         top: 0; left: 0; width: 100%; height: 100%;
+         background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+         background-size: 100% 4px;
+         pointer-events: none;
+         z-index: 999;
+         opacity: 0.6;
+     }
+     .vignette {
+         position: fixed;
+         top: 0; left: 0; width: 100%; height: 100%;
+         background: radial-gradient(circle, transparent 50%, #0b0716 150%);
+         pointer-events: none;
+         z-index: 998;
+     }
+    </style>
+</head>
+<body>
+            <div class="scanlines"></div>
+            <div class="vignette"></div>
+    <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+            <h1>Nagualtech Studio</h1>
+            <p class="subtitle">Juegos 2D · Arte Generativo · Experiencias Interactivas</p>
+            <a href="#projects" class="btn-primary">Explorar Proyectos</a>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2 class="section-title">Catálogo de Juegos</h2>
+        <div class="grid" id="game-grid">
+            <!-- Las tarjetas se generan dinámicamente con JS -->
+        </div>
+    </section>
+
+    <script>
+        // DATOS DE EJEMPLO (Luego podemos leerlos de un JSON generado por Python)
+        const projects = [
+            { title: "Bubble Foundry", desc: "Arcade shooter procedural con assets IA.", tag: "GODOT 4.5", img: "assets/bg-hero.jpg" },
+            { title: "Ciberneko: Cap 8", desc: "Webtoon cyberpunk publicado activamente.", tag: "WEBTOON", img: "assets/bg-hero.jpg" },
+            { title: "Neon Racer Demo", desc: "Demo interactiva WebGL en desarrollo.", tag: "WIP", img: "assets/bg-hero.jpg" }
+        ];
+
+        const grid = document.getElementById('game-grid');
+        projects.forEach(p => {
+            grid.innerHTML += `
+                <article class="card">
+                    <img src="${p.img}" alt="${p.title}" class="card-img">
+                    <div class="card-body">
+                        <h3>${p.title}</h3>
+                        <p style="color:#b9a7e0;font-size:0.9rem">${p.desc}</p>
+                        <span class="tag">${p.tag}</span>
+                    </div>
+                </article>
+            `;
+        });
+    </script>
+<footer class="cyber-footer">
+    <div class="footer-grid">
+        <!-- Columna 1: Identidad -->
+        <div class="footer-col">
+            <h4>NAUTILUS LAB</h4>
+            <p>Estudio Indie · Guadalajara MX<br>IA Local · Godot · Webtoon</p>
+        </div>
+
+        <!-- Columna 2: Proyectos -->
+        <div class="footer-col">
+            <h4>PROYECTOS</h4>
+            <ul>
+                <li><a href="https://nagualtechgames.itch.io" target="_blank">🎮 Itch.io Games</a></li>
+                <li><a href="https://www.webtoons.com/p/community/en/u/nagualciber" target="_blank">📚 Webtoon Canvas</a></li>
+                <li><a href="https://youtube.com/@Nagualtech" target="_blank">📺 YouTube</a></li>
+            </ul>
+        </div>
+
+        <!-- Columna 3: Tech & IA -->
+        <div class="footer-col">
+            <h4>TECH & IA</h4>
+            <ul>
+                <li><a href="https://huggingface.co/ferplex" target="_blank">🤗 HuggingFace</a></li>
+                <li><a href="https://ollama.com/lsanti64/naultia" target="_blank">🦙 Ollama Model</a></li>
+                <li><a href="#" target="_blank">📖 Tutoriales Tech</a></li>
+            </ul>
+        </div>
+
+        <!-- Columna 4: Contacto -->
+        <div class="footer-col">
+            <h4>CONTACTO</h4>
+            <ul>
+                <li><a href="mailto:ferplex12@proton.me">✉️ ferplex12@proton.me</a></li>
+                <li><span class="social-handle">@Nagualtech</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Nautilus Lab · Construido con IA Local · Sin Nube · Sin Rastro</p>
+    </div>
+</footer>
+
+<style>
+    .cyber-footer {
+        background: #080510;
+        border-top: 1px solid #35515c;
+        padding: 3rem 2rem 1rem;
+        margin-top: 4rem;
+        font-family: 'Rajdhani', sans-serif;
+    }
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .footer-col h4 {
+        color: #00ffd5;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+    }
+    .footer-col ul { list-style: none; padding: 0; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a {
+        color: #b9a7e0;
+        text-decoration: none;
+        transition: color 0.2s;
+        font-size: 0.95rem;
+    }
+    .footer-col a:hover { color: #00ffd5; }
+    .social-handle { color: #666; font-size: 0.9rem; }
+    .footer-bottom {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255,255,255,0.05);
+        color: #444;
+        font-size: 0.8rem;
+    }
+</style>
+    </body>
+</html>
