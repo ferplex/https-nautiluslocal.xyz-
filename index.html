@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCore IStudio | Cyberpunk Collection</title>
+<style>
+  :root { --primary: #3b82f6; --bg: #0f172a; --card: #1e293b; --text: #f8fafc; }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; }
+  
+  header { padding: 4rem 2rem; text-align: center; background: radial-gradient(circle at center, #1e3a8a 0%, var(--bg) 70%); }
+  h1 { font-size: 3.5rem; background: linear-gradient(to right, #60a5fa, #a78bfa); -webkit-background-clip: text; color: transparent; margin-bottom: 1rem; }
+  p.subtitle { color: #94a3b8; font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+  
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .card { background: var(--card); border-radius: 16px; overflow: hidden; transition: transform 0.3s; border: 1px solid #334155; }
+  .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+  .card-img { width: 100%; height: 250px; object-fit: cover; background: #000; }
+  .card-body { padding: 1.5rem; }
+  .tag { display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.8rem; margin-bottom: 0.5rem; }
+  h3 { margin-bottom: 0.5rem; font-size: 1.5rem; }
+  .btn { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-weight: bold; }
+  
+  footer { text-align: center; padding: 2rem; color: #64748b; border-top: 1px solid #1e293b; margin-top: 4rem; }
+</style>
+</head>
+<body>
+<nav style="display:flex; justify-content:center; gap:2rem; padding:1rem; background:#0b1220; border-bottom:1px solid #1e293b;">
+  <a href="#" style="color:#f8fafc; text-decoration:none; font-weight:bold;">Inicio</a>
+  <a href="#juegos" style="color:#94a3b8; text-decoration:none;">Juegos</a>
+  <a href="https://www.webtoons.com/p/community/es/u/nagualciber" target="_blank" style="color:#94a3b8; text-decoration:none;">Webtoons</a>
+</nav>
+<header>
+  <h1>FCORE ISTUDIO</h1>
+  <p class="subtitle">Desarrollo indie local. Assets generados por IA. Código 100% humano.</p>
+  <div style="margin-top: 1.5rem;">
+    <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+    <script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'R5R0HBMN2');kofiwidget2.draw();</script>
+  </div>
+</header>
+
+<section class="gallery" id="juegos">
+  <!-- TARJETA 1: EL JUEGO -->
+  <article class="card">
+    <img src="data:image/png;base64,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" class="card-img" alt="Fondo Cyberpunk">
+    <div class="card-body">
+      <span class="tag">JUGABLE AHORA</span>
+      <h3>Pang: Robot Cyberpunk</h3>
+      <p>Destruye las pelotas rebotantes antes de que te aplasten. Física clásica con estética retro-futurista.</p>
+      <a href="pang_robot_cyberpunk.html" class="btn">▶ Jugar Ahora</a>
+    </div>
+  </article>
+
+  <!-- TARJETA 2: ASSET SHOWCASE -->
+  <article class="card">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABOklEQVR42mNgGOmAkVQNxb0z/hOjrrc4gyizmQY6BIh2wIkbV/6fuHHlP7XVs5Dq4lBvm4EJgQFLhGkN3SjBuG7pGqIND4oOQeHPaihlpDgKGBgYGB5MUUDhK+Q8wCpedJywWSz0DO4vO8PhocnjvpKRbAfAfExIPCjaZPAnQpJDYMvmuUSrnbdiOwMDAwPD/dtPIQKWQzEbIpdsJOeWl+8ZGBgYGObOWosht3vpBNISoYWGDmNa93SSHOFkpkNZGlhx8DCKhftOXWFgYGBgyAmxx2volDUHaZcIkYHSrUYU/j21eqzqktOC4ewIe1vGoVkdD1sHUJQGcMU5rvimmgNISeVDv0GC0jghUBD52RpiiPlYWDBSJQq2nDjxn5DhfljUjGbDoZ8InSOz8cbr3uVTGUlRNxoF6AAAD+tguwapBY8AAAAASUVORK5CYII=" class="card-img" alt="Robot Protagonista">
+    <div class="card-body">
+      <span class="tag">CHARACTER DESIGN</span>
+      <h3>Unidad R-7 "Cyber"</h3>
+      <p>Spritemap de 16-bits generado proceduralmente. Optimizado para motores HTML5 ligeros.</p>
+      <a href="#" class="btn" style="background:#334155">Ver Sprites</a>
+    </div>
+  </article>
+
+  <!-- TARJETA 3: ENEMIGOS -->
+  <article class="card">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAzUlEQVR42mNgGAWjYBQMMGAkVUNDSPZ/otWumUrQfCZaWU6seiZaWU4sYKK15YT0MtHD5/jMYCRGo6M6H0UO2H/zE85EyUKsIcaxxljFzy4+S1DN/pr9OM1lIdU3Bm5tcPaFXVVEy8FCFD0UmAa6IGKid7ajqCCia1GMHALUygXYcsLgTQO0Auhpa3CGAL1yANEFEXIigoEtly/i1eOjqz80suHgLAfW5ZRiTQOXXnwjyXA9CS6cckFTuhlHo2BQOICk9gAxzWxi0tKgAgCZn0k4/cdrXwAAAABJRU5ErkJggg==" class="card-img" alt="Enemigos">
+    <div class="card-body">
+      <span class="tag">BESTIARIO</span>
+      <h3>Drones de Vigilancia</h3>
+      <p>IA básica de patrullaje y rebote. Assets modulares para generación infinita de niveles.</p>
+      <a href="#" class="btn" style="background:#334155">Detalles Técnicos</a>
+    </div>
+  </article>
+  <!-- TARJETA 4: CASINO 88 -->
+  <article class="card">
+    <div class="card-img" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#1e1b4b,#4c1d95); font-size:2rem;">🎰</div>
+    <div class="card-body">
+      <span class="tag">ITCH.IO</span>
+      <h3>Casino 88</h3>
+      <p>Estilo Yakuza art, varios minijuegos de casino. Compilado y listo para jugar.</p>
+      <a href="https://nagualtechgames.itch.io/casino-88" target="_blank" class="btn">▶ Jugar en itch.io</a>
+    </div>
+  </article>
+
+  <!-- TARJETA 5: ARCADE PALACE 86 -->
+  <article class="card">
+    <div class="card-img" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#0f172a,#1e3a8a); font-size:2rem;">🕹️</div>
+    <div class="card-body">
+      <span class="tag">ITCH.IO</span>
+      <h3>Arcade Palace 86</h3>
+      <p>Colección arcade retro, directo desde itch.io.</p>
+      <a href="https://nagualtechgames.itch.io/arcade-palace-86" target="_blank" class="btn">▶ Jugar en itch.io</a>
+    </div>
+  </article>
+
+  <!-- TARJETA 6: NEON V -->
+  <article class="card">
+    <div class="card-img" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#1e293b,#0ea5e9); font-size:2rem;">⚡</div>
+    <div class="card-body">
+      <span class="tag">ITCH.IO</span>
+      <h3>Neon V</h3>
+      <p>Arcade browser — Arkanoid, Snake, Tetris, Space Hunter.</p>
+      <a href="https://nagualtechgames.itch.io/neon-v" target="_blank" class="btn">▶ Jugar en itch.io</a>
+    </div>
+  </article>
+</section>
+
+<footer>
+  <p>© 2026 FCore IStudio · Hecho con ❤️ y AMD Vega 8</p>
+</footer>
+</body>
+</html>
