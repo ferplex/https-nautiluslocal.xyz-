@@ -37,7 +37,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;margin-top:40px}.foo
 .game-card:hover{transform:translateY(-5px);border-color:var(--purple)}
 .game-art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#45305f,#111321 68%)}
 .game-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#ffffff09 6px 7px)}
-.game-art .game-symbol{font-size:68px;filter:drop-shadow(0 0 18px #bd9cff88);z-index:1}
+.game-art img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:transform .35s}.game-card:hover .game-art img{transform:scale(1.04)}.game-art .game-symbol{font-size:68px;filter:drop-shadow(0 0 18px #bd9cff88);z-index:1}
 .game-art.yakuza{background:radial-gradient(circle at 50% 45%,#6c202e,#100b15 72%)}
 .game-art.bubble{background:radial-gradient(circle at 50% 45%,#244c83,#0b1220 72%)}
 .game-art.arcade{background:radial-gradient(circle at 50% 45%,#69421d,#100e16 72%)}
@@ -47,7 +47,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;margin-top:40px}.foo
 .game-copy p{font-size:12px;color:var(--muted);margin:0 0 17px;flex:1}
 .game-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 15px;background:var(--acid);color:#11150a;font-size:11px;font-weight:700}
 .game-link:hover{background:var(--purple2)}
-.webtoon-feature{margin-top:18px;border:1px solid #65427d;background:linear-gradient(110deg,#241832,#111827);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.webtoon-feature img{flex:0 0 auto}.webtoon-feature{margin-top:18px;border:1px solid #65427d;background:linear-gradient(110deg,#241832,#111827);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .webtoon-feature p{color:var(--muted);font-size:12px;margin:5px 0 0}
 .webtoon-feature h3{font-size:23px;margin:5px 0}
 @media(max-width:850px){.game-grid{grid-template-columns:1fr 1fr}}
@@ -99,19 +99,19 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;margin-top:40px}.foo
 <div class="section-head"><div><span class="tag">LANZAMIENTOS / JUEGA AHORA</span><h2>Elige tu próxima partida.</h2></div><p class="desc">Tres juegos publicados. Entra, juega y descubre cada propuesta directamente en itch.io.</p></div>
 <div class="game-grid">
 <article class="game-card">
-<div class="game-art yakuza"><span class="game-index">FCORE / 001</span><span class="game-symbol" aria-hidden="true">🎴</span></div>
+<div class="game-art yakuza"><span class="game-index">FCORE / 001</span><img src="assets/fcore/arcade-86-yakusa-main.webp" alt="Arcade 86 Yakusa: vista del salón arcade"></div>
 <div class="game-copy"><span class="tag">ARCADE · CASINO</span><h3>Arcade 86 Yakusa</h3><p>Un salón arcade de inspiración japonesa, con estética nocturna, símbolos clásicos y máquinas de juego.</p><a class="game-link" href="https://fcoreistudio.itch.io/arcade-86-yakusa" target="_blank" rel="noopener noreferrer">▶ JUGAR EN ITCH.IO ↗</a></div>
 </article>
 <article class="game-card">
-<div class="game-art bubble"><span class="game-index">FCORE / 002</span><span class="game-symbol" aria-hidden="true">🫧</span></div>
+<div class="game-art bubble"><span class="game-index">FCORE / 002</span><img src="assets/fcore/bubble-foundry-city.webp" alt="Captura de Bubble Foundry"></div>
 <div class="game-copy"><span class="tag">ARCADE · PUZZLE</span><h3>Fcoreistudio Bubble Foundry</h3><p>Una propuesta arcade de burbujas. Entra a la partida y descubre el reto.</p><a class="game-link" href="https://fcoreistudio.itch.io/fcoreistudio-bubble-foundry" target="_blank" rel="noopener noreferrer">▶ JUGAR EN ITCH.IO ↗</a></div>
 </article>
 <article class="game-card">
-<div class="game-art arcade"><span class="game-index">FCORE / 003</span><span class="game-symbol" aria-hidden="true">🕹️</span></div>
+<div class="game-art arcade"><span class="game-index">FCORE / 003</span><img src="assets/fcore/arcade-diverciones-cover.webp" alt="Arcade Diverciones: pantalla de juego"></div>
 <div class="game-copy"><span class="tag">ARCADE · COLECCIÓN</span><h3>Arcade Diverciones</h3><p>Otra parada del catálogo independiente de Fcore IStudio. Abre el juego y juega desde itch.io.</p><a class="game-link" href="https://fcoreistudio.itch.io/arcade-diverciones" target="_blank" rel="noopener noreferrer">▶ JUGAR EN ITCH.IO ↗</a></div>
 </article>
 </div>
-<div class="webtoon-feature"><div><span class="tag">HISTORIA ORIGINAL / WEBTOON CANVAS</span><h3>CIBERNEKO — After the Last Dawn</h3><p>Del catálogo de videojuegos al universo narrativo: descubre los capítulos de Ciberneko.</p></div><a class="game-link" href="https://www.webtoons.com/es/canvas/ciberneko-after-the-last-dawn/list?title_no=1178846&readingLanguageCode=en" target="_blank" rel="noopener noreferrer">LEER EN WEBTOON ↗</a></div>
+<div class="webtoon-feature"><img src="assets/fcore/ciberneko-webtoon-poster.webp" alt="Póster de Ciberneko" style="width:112px;max-width:28%;height:auto;object-fit:cover;border:1px solid #65427d"><div><span class="tag">HISTORIA ORIGINAL / WEBTOON CANVAS</span><h3>CIBERNEKO — After the Last Dawn</h3><p>Del catálogo de videojuegos al universo narrativo: descubre los capítulos de Ciberneko.</p></div><a class="game-link" href="https://www.webtoons.com/es/canvas/ciberneko-after-the-last-dawn/list?title_no=1178846&readingLanguageCode=en" target="_blank" rel="noopener noreferrer">LEER EN WEBTOON ↗</a></div>
 </section>
 
 <section class="wrap section" id="juego">
