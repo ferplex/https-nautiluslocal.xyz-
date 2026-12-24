@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080910">
-<meta name="description" content="NAGUALTECH STUDIO: videojuegos, personajes y universos originales.">
-<title>NAGUALTECH STUDIO — Mundos con identidad</title>
+<meta name="description" content="FCORE ISTUDIO y NAGUALTECH STUDIO: juega videojuegos independientes y descubre el universo de Ciberneko.">
+<title>FCORE ISTUDIO × NAGUALTECH STUDIO — Juegos e historias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -30,6 +30,29 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(48px,6.4vw,82px);line-height:.98;lett
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tool{border:1px solid var(--line);padding:17px;display:flex;gap:13px;align-items:center;background:#101522}.tool-mark{width:40px;height:40px;display:grid;place-items:center;background:#242044;color:var(--purple2);font:700 17px "Silkscreen"}.tool:nth-child(2) .tool-mark{background:#27331a;color:var(--acid)}.tool:nth-child(3) .tool-mark{background:#3a1c2a;color:#ff8298}.tool strong{display:block}.tool small{color:var(--muted);font-size:10px}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:30px;border:1px solid var(--line);background:linear-gradient(120deg,#17142a,#101927)}.about p{color:var(--muted);font-size:13px;margin:14px 0 0}.principles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.principle{padding:13px;border:1px solid #35364b;background:#0d111c}.principle b{display:block;color:var(--acid);font:10px "Silkscreen"}.principle span{color:var(--muted);font-size:11px}
 footer{border-top:1px solid var(--line);padding:28px 0 35px;margin-top:40px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:11px}.links{display:flex;gap:15px;flex-wrap:wrap}.links a:hover{color:var(--acid)}
+
+/* CATÁLOGO DE LANZAMIENTOS */
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.game-card{border:1px solid var(--line);background:linear-gradient(145deg,#151b2d,#0c101b);overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}
+.game-card:hover{transform:translateY(-5px);border-color:var(--purple)}
+.game-art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#45305f,#111321 68%)}
+.game-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#ffffff09 6px 7px)}
+.game-art .game-symbol{font-size:68px;filter:drop-shadow(0 0 18px #bd9cff88);z-index:1}
+.game-art.yakuza{background:radial-gradient(circle at 50% 45%,#6c202e,#100b15 72%)}
+.game-art.bubble{background:radial-gradient(circle at 50% 45%,#244c83,#0b1220 72%)}
+.game-art.arcade{background:radial-gradient(circle at 50% 45%,#69421d,#100e16 72%)}
+.game-art .game-index{position:absolute;left:13px;top:12px;color:var(--acid);font:9px "Silkscreen";z-index:2}
+.game-copy{padding:19px;display:flex;flex-direction:column;flex:1}
+.game-copy h3{font-size:21px;margin:9px 0 7px}
+.game-copy p{font-size:12px;color:var(--muted);margin:0 0 17px;flex:1}
+.game-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 15px;background:var(--acid);color:#11150a;font-size:11px;font-weight:700}
+.game-link:hover{background:var(--purple2)}
+.webtoon-feature{margin-top:18px;border:1px solid #65427d;background:linear-gradient(110deg,#241832,#111827);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.webtoon-feature p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.webtoon-feature h3{font-size:23px;margin:5px 0}
+@media(max-width:850px){.game-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.game-grid{grid-template-columns:1fr}.game-art{height:170px}.webtoon-feature{align-items:flex-start;flex-direction:column}}
+
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:400px}.cast{grid-template-columns:repeat(3,1fr)}.chase-panel{grid-template-columns:1fr}.chase-art{order:2}}
 @media(max-width:580px){.wrap{width:calc(100% - 30px)}.top{height:68px}nav{gap:12px}nav a:not(.nav-cta){display:none}.hero{padding:45px 0 40px;min-height:auto}h1{font-size:53px}.lead{font-size:15px}.hero-art{min-height:300px}.float.a{left:-4px;top:20px}.float.b{right:-4px;bottom:12px}.section{padding:55px 0}.section-head{display:block}.desc{margin-top:12px}.levels{grid-template-columns:1fr}.level{min-height:175px}.level h3{margin-top:18px}.cast{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr}.about{grid-template-columns:1fr;padding:20px}.foot{align-items:flex-start;flex-direction:column}.scene{box-shadow:6px 6px 0 #302052}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -37,8 +60,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;margin-top:40px}.foo
 </head>
 <body>
 <header class="wrap top">
-<a class="brand" href="#" aria-label="NAGUALTECH STUDIO inicio"><span class="sigil">N</span><span>NAGUALTECH<small>STUDIO / WORLDS IN PROGRESS</small></span></a>
-<nav aria-label="Navegación"><a href="#juego">El juego</a><a href="#personajes">Personajes</a><a href="#estudio">El estudio</a><a class="nav-cta" href="#contacto">Contacto ↗</a></nav>
+<a class="brand" href="#" aria-label="NAGUALTECH STUDIO inicio"><span class="sigil">N</span><span>FCORE ISTUDIO<small>NAGUALTECH STUDIO / INDIE GAMES</small></span></a>
+<nav aria-label="Navegación"><a href="#juegos-publicados">Juegos</a><a href="#juego">Universo</a><a href="#personajes">Personajes</a><a href="https://www.webtoons.com/es/canvas/ciberneko-after-the-last-dawn/list?title_no=1178846&readingLanguageCode=en" target="_blank" rel="noopener noreferrer">Webtoon ↗</a><a class="nav-cta" href="#contacto">Contacto ↗</a></nav>
 </header>
 <main>
 <section class="wrap hero">
@@ -69,6 +92,26 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;margin-top:40px}.foo
 </svg><div class="scan"></div></div>
 <div class="float b"><b>PIXEL ART / 2D</b>Una criatura. Un universo.</div>
 </div>
+</section>
+
+
+<section class="wrap section" id="juegos-publicados">
+<div class="section-head"><div><span class="tag">LANZAMIENTOS / JUEGA AHORA</span><h2>Elige tu próxima partida.</h2></div><p class="desc">Tres juegos publicados. Entra, juega y descubre cada propuesta directamente en itch.io.</p></div>
+<div class="game-grid">
+<article class="game-card">
+<div class="game-art yakuza"><span class="game-index">FCORE / 001</span><span class="game-symbol" aria-hidden="true">🎴</span></div>
+<div class="game-copy"><span class="tag">ARCADE · CASINO</span><h3>Arcade 86 Yakusa</h3><p>Un salón arcade de inspiración japonesa, con estética nocturna, símbolos clásicos y máquinas de juego.</p><a class="game-link" href="https://fcoreistudio.itch.io/arcade-86-yakusa" target="_blank" rel="noopener noreferrer">▶ JUGAR EN ITCH.IO ↗</a></div>
+</article>
+<article class="game-card">
+<div class="game-art bubble"><span class="game-index">FCORE / 002</span><span class="game-symbol" aria-hidden="true">🫧</span></div>
+<div class="game-copy"><span class="tag">ARCADE · PUZZLE</span><h3>Fcoreistudio Bubble Foundry</h3><p>Una propuesta arcade de burbujas. Entra a la partida y descubre el reto.</p><a class="game-link" href="https://fcoreistudio.itch.io/fcoreistudio-bubble-foundry" target="_blank" rel="noopener noreferrer">▶ JUGAR EN ITCH.IO ↗</a></div>
+</article>
+<article class="game-card">
+<div class="game-art arcade"><span class="game-index">FCORE / 003</span><span class="game-symbol" aria-hidden="true">🕹️</span></div>
+<div class="game-copy"><span class="tag">ARCADE · COLECCIÓN</span><h3>Arcade Diverciones</h3><p>Otra parada del catálogo independiente de Fcore IStudio. Abre el juego y juega desde itch.io.</p><a class="game-link" href="https://fcoreistudio.itch.io/arcade-diverciones" target="_blank" rel="noopener noreferrer">▶ JUGAR EN ITCH.IO ↗</a></div>
+</article>
+</div>
+<div class="webtoon-feature"><div><span class="tag">HISTORIA ORIGINAL / WEBTOON CANVAS</span><h3>CIBERNEKO — After the Last Dawn</h3><p>Del catálogo de videojuegos al universo narrativo: descubre los capítulos de Ciberneko.</p></div><a class="game-link" href="https://www.webtoons.com/es/canvas/ciberneko-after-the-last-dawn/list?title_no=1178846&readingLanguageCode=en" target="_blank" rel="noopener noreferrer">LEER EN WEBTOON ↗</a></div>
 </section>
 
 <section class="wrap section" id="juego">
@@ -106,5 +149,5 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;margin-top:40px}.foo
 <div class="tools"><div class="tool"><span class="tool-mark">U</span><div><strong>Unity</strong><small>Perfil de desarrollador</small></div></div><div class="tool"><span class="tool-mark">G</span><div><strong>Godot</strong><small>Desarrollo de videojuegos</small></div></div><div class="tool"><span class="tool-mark">R</span><div><strong>Roblox</strong><small>En exploración</small></div></div></div>
 </section>
 </main>
-<footer id="contacto"><div class="wrap foot"><div><strong>NAGUALTECH STUDIO</strong><br>© 2026 · Mundos originales en construcción.</div><div class="links"><a href="https://nagualtechgames.itch.io" target="_blank" rel="noopener noreferrer">itch.io ↗</a><a href="https://www.webtoons.com/p/community/en/u/nagualciber" target="_blank" rel="noopener noreferrer">Webtoon ↗</a><a href="https://youtube.com/@Nagualtech" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://huggingface.co/ferplex" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a><a href="mailto:ferplex12@proton.me">Contacto ↗</a></div></div></footer>
+<footer id="contacto"><div class="wrap foot"><div><strong>FCORE ISTUDIO × NAGUALTECH STUDIO</strong><br>© 2026 · Mundos originales en construcción.</div><div class="links"><a href="https://nagualtechgames.itch.io" target="_blank" rel="noopener noreferrer">itch.io ↗</a><a href="https://www.webtoons.com/es/canvas/ciberneko-after-the-last-dawn/list?title_no=1178846&readingLanguageCode=en" target="_blank" rel="noopener noreferrer">Ciberneko / Webtoon ↗</a><a href="https://youtube.com/@Nagualtech" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://huggingface.co/ferplex" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a><a href="mailto:ferplex12@proton.me">Contacto ↗</a></div></div></footer>
 </body></html>
